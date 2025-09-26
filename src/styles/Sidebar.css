@@ -1,0 +1,203 @@
+/* === Overlay === */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 999999;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* === Sidebar Container === */
+.sidebar-cont {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100%;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-240px);
+  transition: transform 0.3s ease;
+  z-index: 10000;
+  overflow-y: auto;
+}
+
+.sidebar-overlay.active .sidebar-cont {
+  transform: translateX(0);
+}
+
+/* === Sidebar Top Section === */
+.sidebar-top {
+  position: sticky;
+  display: flex;
+  align-items: center;
+  top: 0;
+  z-index: 1000;
+  padding: 8px 16px;
+  gap: 16px;
+  background-color: white;
+}
+
+.sidebar-cont .menu-btn {
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sidebar-cont .menu-btn:active {
+  background-color: rgba(128, 128, 128, 0.15);
+}
+
+.sidebar-top .menu-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar-top .youtube-logo img {
+  width: 95px;
+  height: auto;
+}
+
+/* === Center Content === */
+.sidebar-center {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0px;
+}
+
+/* === Sidebar Button === */
+.sidebar-btn {
+  padding: 8px 16px;
+  color: #0f0f0f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  min-width: 0;     
+}
+
+.sidebar-btn-container.column{
+  display: flex;
+  flex-direction: column;
+  font-size: 10.5px;
+  gap: 7px;
+  padding: 0px 20px;
+}
+
+.sidebar-btn-container.column:hover{
+  background-color: rgba(8, 8, 8, 0.1);
+}
+
+.sidebar-btn-container{
+  display: flex;
+  align-items: center;
+  gap: 16px;   
+}
+
+.sidebar-btn.active{
+  background-color: rgba(8, 8, 8, 0.1);
+}
+
+.sidebar-btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;    
+}
+
+.sidebar-btn .text-wrapper {
+  min-width: 0;   
+  overflow: hidden;  
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.sidebar-btn.large-text .sidebar-btn-container{
+    font-size: 16px;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.sidebar-btn.hoverable:hover {
+  background-color: rgba(8, 8, 8, 0.09);
+}
+
+.sidebar-btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #0f0f0f;
+}
+
+/* === Section Divider (like YouTube) === */
+.sidebar-section-divider {
+  border-top: 1px solid #3c3c3c;
+  margin: 8px auto;
+  width: 95%;
+  height: 1px;
+  opacity: 0.2;
+}
+
+/* === Small Sidbar on the left side === */
+.sidebar-btn.column{
+  padding: 0px;
+  width: fit-content;
+}
+
+.sidebar-btn-container.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;  
+  width: 60px;
+  font-size: 10px;
+  gap: 6px;
+  padding: 15px 12px;
+  border-radius: 6px;
+  margin: 0px auto;
+}
+
+.sidebar-btn-container.column:hover {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.sidebar-btn-container.column.active {
+  background-color: rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+}
+
+.sidebar-part {
+  position: sticky;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 78px;
+  background-color: #fff;
+  padding-top: 10px;
+  gap: 5px;
+  height: calc(100vh - 56px);
+  z-index: 1000;
+  overflow-y: scroll;
+}
+
+@media(max-width: 800px){
+  .sidebar-part{
+    display: none;
+  }
+}

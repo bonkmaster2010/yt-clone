@@ -1,0 +1,61 @@
+.gvs-main-cont{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 22px 25px;
+    width: 100%;
+}
+
+.gvs-tags-section{
+    display: flex;
+    padding: 0px 5px;
+    gap: 10px;
+}
+
+.gvs-tag{
+    border-radius: 4px;
+    padding: 6px 8px;
+    background-color: rgba(39, 39, 39, 0.1);
+    cursor: pointer;
+    font-size: 15px;
+    user-select: none; /* Prevents text selection */
+    -webkit-user-select: none; /* For Safari */
+    -moz-user-select: none; /* For Firefox */
+    -ms-user-select: none; /* For IE/Edge */
+}
+
+.gvs-tag:active{
+    background-color: rgba(26, 26, 26, 0.4);   
+}
+
+.gvs-tag.applied{
+    font-weight: 500;
+    color: white;
+    background-color: black;
+}
+
+.gvs-videos-cont {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    width: 100%;
+    gap: 35px 20px;
+}
+
+/* === Shorts Section === */
+.rss-cont {
+  display: flex;
+  gap: 10px;
+  overflow-x: scroll; 
+  padding: 0px 20px;
+  padding-bottom: 10px; 
+  scroll-behavior: smooth;
+}
+
+.rss-cont::-webkit-scrollbar {
+  height: 8px; 
+}
+
+.rss-cont::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
