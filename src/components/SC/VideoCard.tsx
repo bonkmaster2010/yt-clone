@@ -1,46 +1,52 @@
 import Svg from "../../utils/extra/Svg";
+import fallbackChannel from '../../assets/fallback-img.jpg';
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { formatDuration, formatNumber, getTimeAgo } from "../../utils/util_fns";
 import type { VideoCardProps } from "../../utils/interfaces/components/sc.comps/VideoCard";
 import '../../styles/Cards.css';
 
-function VideoCard({ video, onSelect }: VideoCardProps) {
+function VideoCard({ video, onSelect, loading = false }: VideoCardProps) {
   const [hovered, setHovered] = useState('');
   const [isIframeReady, setIsIframeReady] = useState(false);
   const [isEmbeddable, setIsEmbeddable] = useState(true);
 
-  // Check if the video is embeddable using YouTube oEmbed
+  // Check if video is embeddable
   useEffect(() => {
-    if (!video.videoId) return;
+    if (!video?.videoId || loading) return; 
     fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${video.videoId}&format=json`)
       .then(res => {
         if (!res.ok) throw new Error("Not embeddable");
         setIsEmbeddable(true);
       })
       .catch(() => setIsEmbeddable(false));
-  }, [video.videoId]);
+  }, [video?.videoId, loading]);
 
+  // Render full card even if loading
   return (
     <div
       className="video-card"
-      onMouseEnter={() => setHovered(video.videoId)}
+      onMouseEnter={() => !loading && setHovered(video?.videoId || '')}
       onMouseLeave={() => {
         setHovered('');
         setIsIframeReady(false);
       }}
-      onClick={() => onSelect(video.videoId)}
+      onClick={() => !loading && video && onSelect(video.videoId)}
     >
       <div className="video-area" style={{ position: 'relative' }}>
-        {/* Always show thumbnail */}
-        <img
-          className="video-thumbnail"
-          src={video.thumbnails.medium || ""}
-          alt={video.title}
-        />
+        {/* Thumbnail */}
+        {loading ? (
+          <div className="video-thumbnail fallback"></div>
+        ) : (
+          <img
+            className="video-thumbnail"
+            src={video?.thumbnails?.medium || ""}
+            alt={video?.title || ""}
+          />
+        )}
 
-        {/* Show iframe preview only if embeddable */}
-        {hovered === video.videoId && isEmbeddable && (
+        {/* Hover preview */}
+        {!loading && hovered === video?.videoId && isEmbeddable && (
           <iframe
             className="video-preview"
             width="100%"
@@ -63,38 +69,52 @@ function VideoCard({ video, onSelect }: VideoCardProps) {
         )}
 
         {/* Duration overlay */}
-        <p className="video-card-duration-text">
-          {formatDuration(video.statistics?.duration) || '25:50'}
-        </p>
+        {!loading && (
+          <p className="video-card-duration-text">
+            {formatDuration(video?.statistics?.duration) || '00:00'}
+          </p>
+        )}
       </div>
 
       <div className="video-card-bottom-section">
         <div className="channel-info">
-          <img
-            src={video.channelInfo?.channelThumbnail || "https://via.placeholder.com/36"}
-            alt={video.channelInfo?.channelTitle || ""}
-            className="channel-thumbnail"
-          />
+          {loading ? (
+            <div className="channel-thumbnail fallback"></div>
+          ) : (
+            <img
+              src={
+                video?.channelInfo?.channelThumbnail || fallbackChannel
+              }
+              alt={video?.channelInfo?.channelTitle || ""}
+              className="channel-thumbnail"
+            />
+          )}
         </div>
 
         <div className="title-area">
-          <p className="video-card-title">{video.title}</p>
+          <p className="video-card-title">
+            {loading ? <div className="fetching-text"></div> : video?.title}
+          </p>
           <NavLink
             className="video-card-channel-name"
-            to={`/channel/${video.channelId}`}
+            to={loading ? "#" : `/channel/${video?.channelId}`}
           >
-            {video.channelInfo?.channelTitle || ""}
+            {loading ? <div className="fetching-text channel"></div> : video?.channelInfo?.channelTitle || ""}
           </NavLink>
-          <p className="video-card-date">
-            {formatNumber(video.statistics?.viewCount)} views 
-            <span className="small-text"> • </span>
-            {getTimeAgo(video.publishedAt)}
-          </p>
+          {!loading && (
+            <p className="video-card-date">
+              {formatNumber(video?.statistics?.viewCount)} views 
+              <span className="small-text"> • </span>
+              {getTimeAgo(video?.publishedAt ?? "unknown")}
+            </p>
+          )}
         </div>
 
-        <p className="video-card-options">
-          <Svg type="video-options" />
-        </p>
+        {!loading && (
+          <p className="video-card-options">
+            <Svg type="video-options" />
+          </p>
+        )}
       </div>
     </div>
   );

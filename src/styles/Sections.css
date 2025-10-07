@@ -1,27 +1,40 @@
 .gvs-main-cont{
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    padding: 22px 25px;
     width: 100%;
 }
 
 .gvs-tags-section{
     display: flex;
-    padding: 0px 5px;
+    padding: 10px 0px;
+    padding-top: 10px;
+    padding-bottom: 15px;
     gap: 10px;
+    position: sticky;
+    top: 56px;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);              
+    -webkit-backdrop-filter: blur(10px);   
+    margin-bottom: 8px;
 }
 
 .gvs-tag{
-    border-radius: 4px;
-    padding: 6px 8px;
+    border-radius: 7px;
+    padding: 7px 12px;
     background-color: rgba(39, 39, 39, 0.1);
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
     user-select: none; /* Prevents text selection */
     -webkit-user-select: none; /* For Safari */
     -moz-user-select: none; /* For Firefox */
     -ms-user-select: none; /* For IE/Edge */
+
+    font-family: "Roboto", "Arial", sans-serif;
+    font-weight: 500;
+    color: #0f0f0f;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .gvs-tag:active{
@@ -29,26 +42,32 @@
 }
 
 .gvs-tag.applied{
-    font-weight: 500;
     color: white;
     background-color: black;
 }
 
 .gvs-videos-cont {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    width: 100%;
-    gap: 35px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 35px 20px;
 }
 
 /* === Shorts Section === */
+.rss-cont-wrapper{
+  display: flex;
+  flex-direction: column;
+  margin: 45px 0px;
+  gap: 10px;
+}
+
 .rss-cont {
   display: flex;
-  gap: 10px;
-  overflow-x: scroll; 
-  padding: 0px 20px;
-  padding-bottom: 10px; 
-  scroll-behavior: smooth;
+  gap: 8px;
+  justify-content: space-between; 
+  flex-wrap: wrap; 
 }
 
 .rss-cont::-webkit-scrollbar {
@@ -58,4 +77,28 @@
 .rss-cont::-webkit-scrollbar-thumb {
   background: #888;
   border-radius: 4px;
+}
+
+@media (max-width: 980px) {
+  .rss-cont > :nth-child(n+5) {
+    display: none;
+  }
+
+  .rss-cont > :nth-child(n+4) {
+    display: none;
+  } 
+}
+
+@media (max-width: 580px) {
+  .rss-cont > :nth-child(n+5) {
+    display: none;
+  }
+
+  .rss-cont > :nth-child(n+4) {
+    display: none;
+  } 
+
+  .rss-cont > :nth-child(n+3) {
+    display: none;
+  } 
 }

@@ -9,7 +9,9 @@ function ShortCard({ video, onSelect }: VideoCardProps){
       const [hovered, setHovered] = useState('');
       const [isIframeReady, setIsIframeReady] = useState(false);
       const [isEmbeddable, setIsEmbeddable] = useState(true);
-    
+
+      if(!video) return 'idk';
+
       useEffect(() => {
         if (!video.videoId) return;
         fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${video.videoId}&format=json`)
@@ -40,7 +42,7 @@ function ShortCard({ video, onSelect }: VideoCardProps){
             className="short-preview"
             width="100%"
             height="100%"
-            src={`https://www.youtube.com/embed/${video.videoId}?autoplay=1&mute=0&controls=0&loop=1&playlist=${video.videoId}&modestbranding=1&rel=0`}
+            src={`https://www.youtube.com/embed/${video.videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${video.videoId}&modestbranding=1&rel=0`}
             allow="autoplay; encrypted-media"
             allowFullScreen
             title={video.title}
@@ -53,7 +55,7 @@ function ShortCard({ video, onSelect }: VideoCardProps){
         
           <div className="short-card-title-wrapper">
            <p className="short-card-title">{video.title}</p>
-           <p className="short-card-views-text">{formatNumber(video.statistics.viewCount)}</p>
+           <p className="short-card-views-text">{formatNumber(video.statistics.viewCount)} views</p>
           </div>
 
         <p className="video-card-options">

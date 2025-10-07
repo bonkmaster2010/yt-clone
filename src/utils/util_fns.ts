@@ -1,5 +1,3 @@
-import type { VideoCardProps } from "./interfaces/components/sc.comps/VideoCard";
-
 export function formatNumber(num?: string) {
     if (!num) return "0";
     const number = parseInt(num, 10);
@@ -55,4 +53,10 @@ export function formatNumber(num?: string) {
     const minutes = parseInt(match[2] || "0");
     const seconds = parseInt(match[3] || "0");
     return hours * 3600 + minutes * 60 + seconds;
+    }
+
+    export function decodeHtml(html: string) {
+    const txt = document.createElement("textarea");
+    txt.innerHTML = html;
+    return txt.value;
     }

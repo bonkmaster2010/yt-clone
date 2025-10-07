@@ -4,4 +4,5 @@ export interface SidebarBtnProps{
     route: string;
     svgTypeActive?: string;
     activeCheck?: boolean;
+    playlist?: string | null;
 };

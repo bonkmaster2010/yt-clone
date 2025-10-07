@@ -1,0 +1,31 @@
+/* Section Header */
+.section-header-cont{
+  display: flex;
+  align-items: center;
+  margin-left: 4px;
+  margin-bottom: 8px;
+}
+
+.section-header{
+  font-size: 18px;
+}
+
+.section-header-icon {
+  width: 40px;
+  height: 40px;
+  background-size: cover;      
+  background-position: center; 
+  background-repeat: no-repeat; 
+}
+
+.section-header-icon.svg:hover,
+.section-header-icon:hover{
+  background: transparent;
+  cursor: default;
+}
+
+.section-header-wrapper{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

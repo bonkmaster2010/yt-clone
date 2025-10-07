@@ -33,7 +33,7 @@ function chunkArray(array, size) {
 
 // Fetch videos for a single query across multiple categories
 async function fetchVideos(query, maxResults = 25, duration = "any") {
-  const categories = ["28", "27"]; // Example categories: Technology + Education
+  const categories = ["28", "27"];
   let videos = [];
 
   for (const category of categories) {
@@ -100,7 +100,7 @@ async function fetchChannelDetails(channelIds) {
 // Main function with multiple queries
 async function main() {
   try {
-    const queries = ["technology", "self improvement", "education"];
+    const queries = ["technology", "self improvement", "education", "horror", "gaming"];
     let allVideos = [];
 
     for (const query of queries) {

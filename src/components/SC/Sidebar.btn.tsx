@@ -1,11 +1,12 @@
 import Svg from "../../utils/extra/Svg";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useSearchParams } from "react-router-dom";
 import type { SidebarBtnProps } from "../../utils/interfaces/components/sc.comps/Sidebar.btn";
 
-function SidebarBtn({ text, svgType, svgTypeActive, route, activeCheck = true }: SidebarBtnProps) {
+function SidebarBtn({ text, svgType, svgTypeActive, route, activeCheck = true, playlist = null }: SidebarBtnProps) {
   const location = useLocation();
-
-  const isActive = location.pathname == route;
+  const [searchParams] = useSearchParams();
+  const list = searchParams.get("list");
+  const isActive = playlist == null ? location.pathname == route : list?.toLowerCase() === playlist.toLowerCase();
   
   return (
     <NavLink

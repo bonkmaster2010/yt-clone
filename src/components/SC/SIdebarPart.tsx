@@ -2,7 +2,7 @@ import SidebarBtn from "./Sidebar.btn";
 import { sidebarPartSvgs } from "../../utils/svgs";
 import '../../styles/Sidebar.css';
 
-function SidebarPart(){
+function SidebarPart(){  
     return (
        <div className="sidebar-part">
         {sidebarPartSvgs.map(s => (

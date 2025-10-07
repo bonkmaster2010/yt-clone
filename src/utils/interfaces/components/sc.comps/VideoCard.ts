@@ -1,5 +1,5 @@
 export interface VideoCardProps {
-  video: {
+  video?: {
     videoId: string;
     publishedAt: string;
     channelId: string;
@@ -25,4 +25,5 @@ export interface VideoCardProps {
     };
   };
   onSelect: (videoId: string) => void;
+  loading?: boolean;
 }

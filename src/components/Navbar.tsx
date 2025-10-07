@@ -71,7 +71,6 @@ function Navbar() {
 
       {/* === Center Section (Search + Mic) === */}
       <div className={`navbar-center ${isSearchMode ? "expanded" : ""}`}>
-        {(isSearchMode || !isMobile) && (
           <div className="search-input-wrapper">
             {/* Back arrow for mobile search */}
             {isMobile && isSearchMode && (
@@ -83,6 +82,7 @@ function Navbar() {
               </p>
             )}
 
+            {(isSearchMode || !isMobile) && <>
             <input
               placeholder="Search"
               value={term}
@@ -91,26 +91,32 @@ function Navbar() {
             <button className="search-btn" onClick={search}>
               <Svg type="search" />
             </button>
+            </>
+            }
+
+          {/* Microphone button */}
+          <button
+            className={`genric-btn mic-btn
+              ${isMobile && !showSearch && "no-bg"}
+              ${listening && "listening"}`}
+            onClick={startVoiceSearch}
+          >
+            <Svg type="microphone" />
+          </button>
           </div>
-        )}
 
         {/* Show search button on mobile if input hidden */}
         {isMobile && !showSearch && (
           <button
-            className="genric-btn"
+            className={`genric-btn 
+            search
+            ${isMobile && !showSearch && "no-bg"}
+            `}
             onClick={() => setShowSearch(true)}
           >
             <Svg type="search" />
           </button>
         )}
-
-        {/* Microphone button */}
-        <button
-          className={`genric-btn mic-btn ${listening ? "listening" : ""}`}
-          onClick={startVoiceSearch}
-        >
-          <Svg type="microphone" />
-        </button>
       </div>
 
       {/* === Right Section === */}

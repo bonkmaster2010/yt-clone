@@ -1,13 +1,11 @@
-import Navbar from './Navbar';
-import { Outlet } from 'react-router-dom';
-import '../styles/layouts.css';
-import useMainStore from '../states/MainStore.store';
-import { useEffect } from 'react';
 import Sidebar from './Sidebar';
-import SidebarPart from './SC/SIdebarPart';
+import SidebarPart from './SC/SIdebarPart';import Navbar from './Navbar';
+import useMainStore from '../states/MainStore.store';
+import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import '../styles/layouts.css';
 
 function DesktopLayout(){
-
   const { setIsMobile } = useMainStore();
 
   useEffect(() => {
@@ -21,13 +19,13 @@ function DesktopLayout(){
 
     return () => window.removeEventListener("resize", checkMobile);
   }, [setIsMobile]);
-  
+
     return (
         <>
         <Sidebar/>
         <Navbar/>
 
-        <div style={{display: 'flex'}} className='content'>
+        <div style={{display: 'flex', width: '100%'}} className='content'>
         <SidebarPart/>
         <Outlet/>
         </div>

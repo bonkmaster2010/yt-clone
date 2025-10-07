@@ -1,37 +1,109 @@
-import videos from '../../../videos.json';
-import VideoCard from './VideoCard';
-import { useState } from 'react';
-import { getRandomVideos, parseDuration } from '../../utils/util_fns';
+import VideoCard from "./VideoCard";
+import useMainStore from "../../states/MainStore.store";
+import { getRandomVideos, parseDuration } from "../../utils/util_fns";
+import { useEffect, useState, useRef, useCallback } from "react";
 import '../../styles/Sections.css';
 
-function GVS(){
-  const [appliedTag, setAppliedTag] = useState<string>('');
-  const tags = ['tag 1', 'tag 2', 'tag 3'];
+const CHUNK_SIZE = 24;
 
-  const vids = videos.filter(v => parseDuration(v.statistics.duration) > 60); 
-  const data = getRandomVideos(vids, 20);
+function GVS({ last = false }: { last?: boolean }) {
+  const [videos, setVideos] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
 
-    return (
-        <div className='gvs-main-cont'> 
-          <div className='gvs-tags-section'>
-            {tags.map((t, i) => (
-              <p 
-              className={`gvs-tag ${appliedTag == t ? 'applied' : ''}`}
-              onClick={() => setAppliedTag(t)}
-              key={`${t} - ${i}`}>{t}</p>
-            ))}
-          </div>
+  const hasMoreRef = useRef(true);
+  useEffect(() => { hasMoreRef.current = hasMore; }, [hasMore]);
 
-          <div className='gvs-videos-cont'>
-            {data.map((v, i) => (
-                <VideoCard
-                 key={i}
-                 video={v}
-                 onSelect={(vi: any) => console.log(vi)}
-                />
-            ))}
-          </div>
-        </div>
-    )
-};
+  const addVideos = useMainStore(state => state.addVideos);
+  const getUnusedVideos = useMainStore(state => state.getUnusedVideos);
+
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  const fetchVideos = useCallback(async () => {
+    if (!hasMoreRef.current) return;
+    setLoading(true);
+
+    try {
+      const res = await fetch("/videos.json");
+      if (!res.ok) throw new Error(`Failed to fetch videos.json: ${res.status}`);
+      const allVideos = await res.json();
+
+      const validVideos = allVideos.filter(
+        (v: any) =>
+          parseDuration(v.statistics?.duration) > 90 &&
+          v.thumbnails?.medium &&
+          v.channelInfo?.channelThumbnail &&
+          v.title
+      );
+
+      const unusedVideos = getUnusedVideos(validVideos);
+
+      if (unusedVideos.length === 0) {
+        hasMoreRef.current = false;
+        setHasMore(false);
+        return;
+      }
+
+      const selectedVideos = getRandomVideos(unusedVideos, Math.min(CHUNK_SIZE, unusedVideos.length));
+      addVideos(selectedVideos.map(v => v.videoId));
+      setVideos(prev => [...prev, ...selectedVideos]);
+    } catch (err) {
+      console.error("Video fetch error:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [addVideos, getUnusedVideos]);
+
+  // Initial fetch
+  useEffect(() => {
+    fetchVideos();
+  }, [fetchVideos]);
+
+  // Infinite scroll with IntersectionObserver
+  useEffect(() => {
+    if (!last) return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries[0].isIntersecting && !loading && hasMoreRef.current) {
+          fetchVideos();
+        }
+      },
+      { root: null, rootMargin: "200px", threshold: 0.1 }
+    );
+
+    if (sentinelRef.current) observer.observe(sentinelRef.current);
+
+    return () => {
+      if (sentinelRef.current) observer.unobserve(sentinelRef.current);
+    };
+  }, [last, fetchVideos, loading]);
+
+  return (
+    <div className="gvs-main-cont">
+      <div className="gvs-videos-cont">
+        {videos.map((v, i) => (
+          <VideoCard
+            key={`${v.videoId}-${i}`}
+            video={v}
+            onSelect={(vi: any) => console.log(vi)}
+          />
+        ))}
+      </div>
+
+      {/* Sentinel div triggers next fetch */}
+      <div ref={sentinelRef} style={{ height: "1px" }} />
+
+      {/* Loading placeholders */}
+      {loading && Array.from({ length: 10 }).map((_, i) => (
+        <VideoCard
+          key={`loading-${i}`}
+          loading={true}
+          onSelect={() => {}}
+        />
+      ))}
+    </div>
+  );
+}
+
 export default GVS;
